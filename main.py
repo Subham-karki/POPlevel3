@@ -21,13 +21,75 @@ ROLES = ("Admin", "Technician", "Doctor", "Patient")
 STATUSES = ("PENDING", "COMPLETED", "APPROVED")
 VISIBLE_TO_PATIENT = ("APPROVED")
 #This is to make sure that patients can only see the test's results that are approved.
+
 TESTS = {
     "Vitals" : "Blood Pressure",
     "Blood" : "Blood sugar (fasting)",
     "Urine" : "Urine Sugar",
 }
 #The type of test that can be performed on the sample.
+
 SAMPLE_TYPES = tuple(TESTS) #tuples so that they cannot be changed later on.
+
+#Advice dictionary contains the advice to be given based on the test results that can be viewed by patients with their reports.
+ADVICE = {
+    "Normal Blood Pressure" : [
+        "Your blood pressure is normal. Maintain a healthy lifestyle.",
+        "Continue regular check-ups and monitor your blood pressure periodically.",
+        "Maintain a balanced diet, exercise regularly, and manage stress levels."
+        ],
+    "Slightly High Blood Pressure": [
+        "Cut down on salt and packaged or salty foods.",
+        "Walk or exercise about 30 minutes most days.",
+        "Keep a healthy weight and reduce stress.",
+        "Recheck your blood pressure in a few weeks.",
+    ],
+    "High Blood Pressure" : [
+        "Your blood pressure is elevated. Consider lifestyle modifications and consult a healthcare professional.",
+        "Reduce sodium intake, engage in regular physical activity, and manage stress.",
+        "Avoid smoking and limit alcohol.",
+        "Take any medicine exactly as your doctor prescribes.",
+        ],
+    "Low Blood Pressure (Hypotension)": [
+        "Drink enough water through the day.",
+        "Stand up slowly after sitting or lying down.",
+        "Eat regular meals, not long gaps without food.",
+        "See a doctor if you feel dizzy, faint or weak.",
+        ],
+    "Normal Blood Sugar" : [
+        "Your blood sugar level is normal. Maintain a healthy lifestyle.",
+        "Continue regular check-ups and monitor your blood sugar periodically.",
+        "Maintain a balanced diet, exercise regularly, and manage stress levels."
+        ],
+    "Possible Prediabetes": [
+        "Cut down on sugary drinks, sweets and white rice or bread.",
+        "Walk or exercise at least 30 minutes most days.",
+        "Losing a little weight can bring your sugar back to normal.",
+        "Ask your doctor about a repeat or HbA1c test.",
+    ],
+    "Possible Diabetes": [
+        "See your doctor soon for a confirmation test.",
+        "Avoid sugary drinks and sweets; eat more vegetables and fibre.",
+        "Exercise regularly and keep a healthy weight.",
+        "Follow your doctor's advice on diet and medicine.",
+    ],
+    "Low Blood Sugar (Hypoglycemia)": [
+        "If you feel shaky or sweaty, take something sugary right away.",
+        "Do not skip meals.",
+        "Talk to your doctor to find out why it is low.",
+        "Get urgent help if you feel confused or faint.",
+    ],
+    "Normal Urine Sugar": [
+        "No action needed. Keep a healthy lifestyle.",
+    ],
+    "Sugar in Urine (Glucosuria), check for Diabetes": [
+        "See your doctor for a blood sugar test.",
+        "Cut down on sugary food and drinks until then.",
+        "Drink enough water.",
+    ],
+}
+DEFAULT_ADVICE = ["Please consult your doctor for further evaluation and guidance."]
+
 #FILES dictionary contains the names of the files and their respective columns to be created in future if they do not exist.
 FILES = {
     "users.csv" : ["username", "password", "role", "full_name", "phone"],
