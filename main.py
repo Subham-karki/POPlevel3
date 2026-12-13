@@ -115,3 +115,24 @@ def load(name):
         return pd.read_csv(name, dtype=str).fillna("") #reads the  csv file and its content as string and fills the empty cells with empty string.
     except (OSError, pd.errors.ParserError) as error:   #Oserror is raised when we cannot access the file/ ParserError is raised when the file is not in the correct format.
         raise LabError(f"Cannot read {name}: {error}")
+    
+def save(name, df):
+    try:
+        df.to_csv(name, index=False) #saves the dataframe to the csv file without the index column.
+    except OSError as error:
+        raise LabError(f"Cannot write {name}: {error}")
+    
+def setup_files():
+    for name, columns in FILES.items():
+        if not os.path.exists(name): #checks if the file exists or not.
+            save(pd.DataFrame(columns=columns), name) #creates a new dataframe with the specified columns and saves it to the file.
+        elif list(load(name).columns) != columns: #checks if the columns in the file match the expected columns.
+            raise SystemExit(f"{name} has old format. Please delete it and restart the program.")
+        if load("users.csv").empty: #checks if the users.csv file is empty or not.
+             first = pd.DataFrame(
+            [["admin", "1234", "Admin", "", ""],
+             ["tech", "1234", "Technician", "", ""],
+             ["doctor", "1234", "Doctor", "", ""],
+             ["P1", "1234", "Patient", "Sample Patient", "9800000000"]],
+            columns=FILES["users.csv"])
+        save(first, "users.csv")
