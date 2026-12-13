@@ -136,3 +136,14 @@ def setup_files():
              ["P1", "1234", "Patient", "Sample Patient", "9800000000"]],
             columns=FILES["users.csv"])
         save(first, "users.csv")
+
+def next_id(df, column, prefix): #prefix is the 1st letter of column name.
+    """Return the next ID for a new row in a dataframe."""
+    if df.empty:
+        return f"{prefix}1" #it returns the first ID with the prefix if the dataframe is empty.
+    else:
+        numbers = df[column].str[len(prefix):].astype(int) #it extracts the numeric part of the ID by removing the prefix and converts it to integer.
+        return f"{prefix}{numbers.max() + 1}" #it returns the next ID by finding the maximum number in the existing IDs and adding 1 to it, then concatenating it with the prefix.
+
+def show(df):
+    print("No records found." if df.empty else df.to_string(index=False)) #it prints the dataframe without the index column if it is not empty, otherwise it prints "No records found."
