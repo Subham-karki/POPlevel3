@@ -28,3 +28,9 @@ TESTS = {
 }
 #The type of test that can be performed on the sample.
 SAMPLE_TYPES = tuple(TESTS) #tuples so that they cannot be changed later on.
+#FILES dictionary contains the names of the files and their respective columns to be created in future if they do not exist.
+FILES = {
+    "users.csv" : ["username", "password", "role", "full_name", "phone"],
+    "sample.csv" : ["sample_id", "patient", "type", "date"],
+    "tests.csv" : ["test_id", "sample_id", "name", "result", "value", "condition", "status"]
+}
