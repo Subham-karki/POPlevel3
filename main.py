@@ -96,3 +96,15 @@ FILES = {
     "sample.csv" : ["sample_id", "patient", "type", "date"],
     "tests.csv" : ["test_id", "sample_id", "name", "result", "value", "condition", "status"]
 }
+class LabError(Exception):
+    """Error shown to the user and logged in the activity log file."""
+    pass
+
+def write_log(user, action):
+    """Add one line to the log file."""
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as file:
+            file.write(f"{stamp} | {user} | {action}\n")
+    except OSError:
+        print("Warning: could not write to the log file.")
