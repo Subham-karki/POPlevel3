@@ -14,3 +14,17 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+""" Constants """
+LOG_FILE = "activity_log.txt"
+ROLES = ("Admin", "Technician", "Doctor", "Patient")
+STATUSES = ("PENDING", "COMPLETED", "APPROVED")
+VISIBLE_TO_PATIENT = ("APPROVED")
+#This is to make sure that patients can only see the test's results that are approved.
+TESTS = {
+    "Vitals" : "Blood Pressure",
+    "Blood" : "Blood sugar (FASTING)",
+    "Urine" : "Urine Sugar",
+}
+#
+SAMPLE_TYPES = tuple(TESTS)
