@@ -23,8 +23,8 @@ VISIBLE_TO_PATIENT = ("APPROVED")
 #This is to make sure that patients can only see the test's results that are approved.
 TESTS = {
     "Vitals" : "Blood Pressure",
-    "Blood" : "Blood sugar (FASTING)",
+    "Blood" : "Blood sugar (fasting)",
     "Urine" : "Urine Sugar",
 }
-#
-SAMPLE_TYPES = tuple(TESTS)
+#The type of test that can be performed on the sample.
+SAMPLE_TYPES = tuple(TESTS) #tuples so that they cannot be changed later on.
