@@ -147,3 +147,12 @@ def next_id(df, column, prefix): #prefix is the 1st letter of column name.
 
 def show(df):
     print("No records found." if df.empty else df.to_string(index=False)) #it prints the dataframe without the index column if it is not empty, otherwise it prints "No records found."
+
+def find_user(users, text):
+    match = users[
+        users["username"].str.lower() == text.strip().lower()  #it search the user in the dataframe by comparing the lowercase version of the username with lowercase version of input text.
+    ]  #.strip() is used to remove space from the input text. And it stores the matching rows in the match variable.
+    if match.empty:
+        return None #if there is no match, it returns None.
+    else:
+        return match.iloc[0] #if there is a match, it returns the first row of the match dataframe i.e matching user details stored in match variable.
