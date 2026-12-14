@@ -167,3 +167,11 @@ def create_patient(full_name, phone, password=None):
     users.loc[len(users)] = [patient_id, password, "Patient", full_name, phone]
     save(users, "users.csv")
     return patient_id, password
+
+"""-------------Input Handling Functions-------------"""
+def ask(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("This field cannot be empty.")
