@@ -205,3 +205,19 @@ def ask_phone(): #this function prompts the user to enter a phone number.
         if phone.isdigit() and 7 <= len(phone) <= 15: #it checks if the entered phone number consists of only digits and has a length between 7 and 15 characters.
             return phone
         print("Enter digits only (7 to 15 digits).")
+
+# ---------- Result checking (if / elif / else) ----------
+def check_result(test_name):
+    """Technician types the readings. Returns (result text, main value, condition)."""
+    if test_name == "Blood Pressure":
+        upper = number("Systolic (upper): ")
+        lower = number("Diastolic (lower): ")
+        if upper >= 140 or lower >= 90:
+            condition = "High Blood Pressure (Hypertension)"
+        elif upper < 90 or lower < 60:
+            condition = "Low Blood Pressure (Hypotension)"
+        elif upper >= 120 or lower >= 80:
+            condition = "Slightly High Blood Pressure"
+        else:
+            condition = "Normal Blood Pressure"
+        return f"{upper:g}/{lower:g} mmHg", upper, condition
