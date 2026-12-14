@@ -244,3 +244,15 @@ class User(ABC):
     def __init__(self, username, full_name=""):
         self._username = username           # protected (encapsulation)
         self._full_name = full_name
+        
+    @property
+    def username(self):
+        return self._username
+
+    @abstractmethod
+    def menu(self):
+        """Return a dictionary: option -> (label, method)."""
+
+    @abstractmethod
+    def show_menu(self):
+        """Print this role's dashboard box."""
