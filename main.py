@@ -221,3 +221,21 @@ def check_result(test_name):
         else:
             condition = "Normal Blood Pressure"
         return f"{upper:g}/{lower:g} mmHg", upper, condition
+    
+    level = number("Sugar level (mg/dL): ")
+    if test_name == "Blood Sugar (Fasting)":
+        if level < 70:
+            condition = "Low Blood Sugar (Hypoglycemia)"
+        elif level < 100:
+            condition = "Normal Blood Sugar"
+        elif level < 126:
+            condition = "Possible Prediabetes"
+        else:
+            condition = "Possible Diabetes"
+
+    else:  # Urine Sugar
+        if level <= 15:
+            condition = "Normal Urine Sugar"
+        else:
+            condition = "Sugar in Urine (Glucosuria), check for Diabetes"
+    return f"{level:g} mg/dL", level, condition
