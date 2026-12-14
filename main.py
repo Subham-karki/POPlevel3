@@ -188,3 +188,13 @@ def choose(prompt, options):
         except ValueError:
             pass
         print("Invalid choice.")
+
+def number(prompt):
+    while True:
+        try:
+            value = float(input(prompt)) #it prompts the user to enter a number and converts the input to a float.
+            if 0 <= value < 500: #it checks if the entered value is within the valid range of 0 to 500.
+                return value
+        except ValueError:
+            pass
+        print("Enter a valid number.")
