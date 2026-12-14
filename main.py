@@ -156,3 +156,14 @@ def find_user(users, text):
         return None #if there is no match, it returns None.
     else:
         return match.iloc[0] #if there is a match, it returns the first row of the match dataframe i.e matching user details stored in match variable.
+
+def create_patient(full_name, phone, password=None):
+    """Make a patient account with an automatic ID (P1, P2, ...)."""
+    users = load("users.csv")
+    ids = users[users["username"].str.fullmatch(r"[Pp]\d+")]
+    patient_id = next_id(ids, "username", "P")
+    if password is None:
+        password = str(secrets.randbelow(9000) + 1000)   # 4-digit temporary
+    users.loc[len(users)] = [patient_id, password, "Patient", full_name, phone]
+    save(users, "users.csv")
+    return patient_id, password
