@@ -239,3 +239,8 @@ def check_result(test_name):
         else:
             condition = "Sugar in Urine (Glucosuria), check for Diabetes"
     return f"{level:g} mg/dL", level, condition
+
+class User(ABC):
+    def __init__(self, username, full_name=""):
+        self._username = username           # protected (encapsulation)
+        self._full_name = full_name
