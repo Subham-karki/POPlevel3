@@ -171,7 +171,20 @@ def create_patient(full_name, phone, password=None):
 """-------------Input Handling Functions-------------"""
 def ask(prompt):
     while True:
-        value = input(prompt).strip()
+        value = input(prompt).strip() #it ask the user for input and removes any leading or trailing whitespace from the input.
         if value:
             return value
         print("This field cannot be empty.")
+
+#Choose function displays a list of options to the user and prompts them to select one by entering the corresponding number. It validates the input and returns the selected option.
+def choose(prompt, options):
+    for index, option in enumerate(options, 1): #index starts from 1 instead of 0.
+        print(f"  {index}. {option}") 
+    while True:
+        try:
+            index = int(input(prompt))
+            if 1 <= index <= len(options): #it checks if the entered index is within the valid range of options.
+                return options[index - 1] 
+        except ValueError:
+            pass
+        print("Invalid choice.")
