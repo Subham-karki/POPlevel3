@@ -198,3 +198,10 @@ def number(prompt):
         except ValueError:
             pass
         print("Enter a valid number.")
+
+def ask_phone(): #this function prompts the user to enter a phone number.
+    while True:
+        phone = ask("Phone number: ")
+        if phone.isdigit() and 7 <= len(phone) <= 15: #it checks if the entered phone number consists of only digits and has a length between 7 and 15 characters.
+            return phone
+        print("Enter digits only (7 to 15 digits).")
