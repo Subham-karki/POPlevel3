@@ -160,10 +160,10 @@ def find_user(users, text):
 def create_patient(full_name, phone, password=None):
     """Make a patient account with an automatic ID (P1, P2, ...)."""
     users = load("users.csv")
-    ids = users[users["username"].str.fullmatch(r"[Pp]\d+")]
-    patient_id = next_id(ids, "username", "P")
+    ids = users[users["username"].str.fullmatch(r"[Pp]\d+")] 
+    patient_id = next_id(ids, "username", "P") #this creates a new patient id by calling next_id function.
     if password is None:
-        password = str(secrets.randbelow(9000) + 1000)   # 4-digit temporary
+        password = str(secrets.randbelow(9000) + 1000)   # This creates a random 4-digit password for the patient if no password is provided.
     users.loc[len(users)] = [patient_id, password, "Patient", full_name, phone]
     save(users, "users.csv")
     return patient_id, password
