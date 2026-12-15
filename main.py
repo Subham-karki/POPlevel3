@@ -284,7 +284,29 @@ class User(ABC):
         print("Password changed.")
 
     def view_samples(self):
-        show(load("samples.csv"))
+        show(load("samples.csv")) #it loads the samples.csv file and displays its contents using the show function.
 
     def view_tests(self):
-        show(load("tests.csv"))
+        show(load("tests.csv")) #it loads the tests.csv file and displays its contents using the show function.
+
+class Admin(User):
+    def show_menu(self):
+        print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
+        print("   ==_________|===================|_________==")
+        print("   ||O===========|| A D M I N ||===========O||")
+        print("   ==|--------|===================|--------|==")
+        print("     |         ~~~~ DASHBOARD ~~~~         |")
+        print("     |                                     |")
+        print("     |         (1)Add user                 |")
+        print("     |         (2)View users               |")
+        print("     |         (3)Reset user password      |")
+        print("     |         (4)Delete user              |")
+        print("     |         (5)View samples             |")
+        print("     |         (6)View tests               |")
+        print("     |         (7)Delete sample            |")
+        print("     |         (8)Insights (charts)        |")
+        print("     |         (9)View activity log        |")
+        print("     |         (0)Logout                   |")
+        print("     O~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~O")
+
+
