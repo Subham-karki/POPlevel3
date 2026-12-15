@@ -386,7 +386,7 @@ class Admin(User):
         save(tests[tests["sample_id"] != sample_id], "tests.csv")
         write_log(self._username, f"Deleted sample {sample_id} and its tests")
         print("Sample and its tests deleted.")
-
+    """USE OF MATPLOTLIB"""
     def insights(self):
         samples, tests = load("samples.csv"), load("tests.csv")
         print(f"\nSamples: {len(samples)}   Tests: {len(tests)}")
@@ -415,3 +415,19 @@ class Admin(User):
         plt.tight_layout()
         plt.show()
         write_log(self._username, "Viewed insights")
+
+    def view_log(self):
+        if not os.path.isfile(LOG_FILE):
+            print("The log is empty.")
+            return
+        with open(LOG_FILE, encoding="utf-8") as file:
+            for line in file.readlines()[-20:]:             # last 20 lines
+                print(line.rstrip())
+
+    def view_log(self):
+        if not os.path.isfile(LOG_FILE):
+            print("The log is empty.")
+            return
+        with open(LOG_FILE, encoding="utf-8") as file:
+            for line in file.readlines()[-20:]:             # last 20 lines
+                print(line.rstrip())
