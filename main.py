@@ -336,7 +336,7 @@ class Admin(User):
             "8": ("Insights (charts)", self.insights),
             "9": ("View activity log", self.view_log),
         }
-    
+    """CRUDE FUNCTIONS"""
     def add_user(self):
         users = load("users.csv")
         role = choose("Role: ", ROLES)
@@ -356,4 +356,12 @@ class Admin(User):
     def view_users(self):
         show(load("users.csv")[["username", "role", "full_name", "phone"]])
 
-
+    def reset_password(self):
+        users = load("users.csv")
+        row = find_user(users, ask("Username or Patient ID: "))
+        if row is None:
+            raise LabError("User not found.")
+        users.loc[users["username"] == row["username"], "password"] = ask("New password: ")
+        save(users, "users.csv")
+        write_log(self._username, f"Reset password of {row['username']}")
+        print("Password reset.")
