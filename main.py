@@ -282,3 +282,9 @@ class User(ABC):
         save(users, "users.csv")
         write_log(self._username, "Changed own password")
         print("Password changed.")
+
+    def view_samples(self):
+        show(load("samples.csv"))
+
+    def view_tests(self):
+        show(load("tests.csv"))
