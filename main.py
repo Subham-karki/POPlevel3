@@ -353,6 +353,7 @@ class Admin(User):
         write_log(self._username, f"Added user {username}")
         print("User added.")
 
-
+    def view_users(self):
+        show(load("users.csv")[["username", "role", "full_name", "phone"]])
 
 
