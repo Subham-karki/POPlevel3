@@ -256,3 +256,21 @@ class User(ABC):
     @abstractmethod
     def show_menu(self):
         """Print this role's dashboard box."""
+
+    def dashboard(self):
+        write_log(self._username, f"Logged in as {type(self).__name__}")
+        while True:
+            actions = self.menu()
+            self.show_menu()
+            choice = input("    *Enter your choice ===>    ").strip()
+            if choice == "0":
+                print("\n   Logging out...\n")
+                write_log(self._username, "Logged out")
+                return
+            try:
+                if choice not in actions:
+                    raise LabError("Invalid choice.")
+                actions[choice][1]()
+            except LabError as error:
+                print("Error:", error)
+                write_log(self._username, f"Error: {error}")
