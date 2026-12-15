@@ -336,6 +336,22 @@ class Admin(User):
             "8": ("Insights (charts)", self.insights),
             "9": ("View activity log", self.view_log),
         }
+    
+    def add_user(self):
+        users = load("users.csv")
+        role = choose("Role: ", ROLES)
+        if role == "Patient":
+            patient_id, password = create_patient(ask("Full name: "), ask_phone())
+            write_log(self._username, f"Added patient {patient_id}")
+            print(f"Patient created. ID: {patient_id}   Temporary password: {password}")
+            return
+        username = ask("Username: ").lower() #this makes username input lowercase
+        if find_user(users, username) is not None:
+            raise LabError("Username already exists.")
+        users.loc[len(users)] = [username, ask("Password: "), role, "", ""]
+        save(users, "users.csv")
+        write_log(self._username, f"Added user {username}")
+        print("User added.")
 
 
 
