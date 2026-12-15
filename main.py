@@ -276,4 +276,9 @@ class User(ABC):
                 write_log(self._username, f"Error: {error}")
 
     def change_password(self):
-    
+        users = load("users.csv")
+        new = ask("New password: ")
+        users.loc[users["username"] == self._username, "password"] = new #it updates the password by locating the row in the users.csv file that matches the current user's username and assigning the new password to the "password" column of that row.
+        save(users, "users.csv")
+        write_log(self._username, "Changed own password")
+        print("Password changed.")
