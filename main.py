@@ -324,6 +324,19 @@ class Admin(User):
         print("  |                                                |")
         print("  +================================================+")
 
+    def menu(self):
+        return {
+            "1": ("Add user", self.add_user),
+            "2": ("View users", self.view_users),
+            "3": ("Reset user password", self.reset_password),
+            "4": ("Delete user", self.delete_user),
+            "5": ("View samples", self.view_samples),
+            "6": ("View tests", self.view_tests),
+            "7": ("Delete sample", self.delete_sample),
+            "8": ("Insights (charts)", self.insights),
+            "9": ("View activity log", self.view_log),
+        }
+
 
 
 
