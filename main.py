@@ -386,3 +386,32 @@ class Admin(User):
         save(tests[tests["sample_id"] != sample_id], "tests.csv")
         write_log(self._username, f"Deleted sample {sample_id} and its tests")
         print("Sample and its tests deleted.")
+
+    def insights(self):
+        samples, tests = load("samples.csv"), load("tests.csv")
+        print(f"\nSamples: {len(samples)}   Tests: {len(tests)}")
+        done = tests[tests["status"] != "Pending"].copy()
+        if done.empty:
+            print("No finished tests yet, so there is nothing to chart.")
+            return
+
+        done["value"] = pd.to_numeric(done["value"])
+        print("\nAverage reading per test (numpy):")
+        for name in sorted(set(done["name"])):
+            values = done.loc[done["name"] == name, "value"].to_numpy()
+            print(f"  {name}: mean {np.mean(values):.1f}, "
+                  f"min {np.min(values):g}, max {np.max(values):g}")
+
+        fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5))
+        counts = done["condition"].value_counts()
+        left.barh(counts.index, counts.to_numpy(), color="skyblue")
+        left.set_title("Patients by condition")
+        left.set_xlabel("Number of tests")
+        left.xaxis.get_major_locator().set_params(integer=True)
+
+        status = tests["status"].value_counts()
+        right.pie(status.to_numpy(), labels=status.index, autopct="%1.0f%%")
+        right.set_title("Test status")
+        plt.tight_layout()
+        plt.show()
+        write_log(self._username, "Viewed insights")
