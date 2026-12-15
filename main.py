@@ -365,3 +365,14 @@ class Admin(User):
         save(users, "users.csv")
         write_log(self._username, f"Reset password of {row['username']}")
         print("Password reset.")
+
+    def delete_user(self):
+        users = load("users.csv")
+        row = find_user(users, ask("Username or Patient ID: "))
+        if row is None:
+            raise LabError("User not found.")
+        if row["username"] == self._username:
+            raise LabError("You cannot delete yourself.")
+        save(users[users["username"] != row["username"]], "users.csv") #saves the users.csv after deleting the user.
+        write_log(self._username, f"Deleted user {row['username']}")
+        print("User deleted.")
