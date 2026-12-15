@@ -376,3 +376,13 @@ class Admin(User):
         save(users[users["username"] != row["username"]], "users.csv") #saves the users.csv after deleting the user.
         write_log(self._username, f"Deleted user {row['username']}")
         print("User deleted.")
+
+    def delete_sample(self):
+        samples, tests = load("samples.csv"), load("tests.csv")
+        sample_id = ask("Sample ID: ").upper()
+        if sample_id not in set(samples["sample_id"]):
+            raise LabError("Sample not found.")
+        save(samples[samples["sample_id"] != sample_id], "samples.csv") #this removes the searched sample id row.
+        save(tests[tests["sample_id"] != sample_id], "tests.csv")
+        write_log(self._username, f"Deleted sample {sample_id} and its tests")
+        print("Sample and its tests deleted.")
