@@ -258,19 +258,22 @@ class User(ABC):
         """Print this role's dashboard box."""
 
     def dashboard(self):
-        write_log(self._username, f"Logged in as {type(self).__name__}")
+        write_log(self._username, f"Logged in as {type(self).__name__}") #this logs the login activity of the user with their username and role in the activity log file.
         while True:
             actions = self.menu()
             self.show_menu()
-            choice = input("    *Enter your choice ===>    ").strip()
+            choice = input("    *Enter your choice ===>    ").strip() 
             if choice == "0":
                 print("\n   Logging out...\n")
                 write_log(self._username, "Logged out")
                 return
-            try:
+            try: #exception handling is used to catch any LabError that may occur during the execution of the selected action.
                 if choice not in actions:
                     raise LabError("Invalid choice.")
                 actions[choice][1]()
             except LabError as error:
                 print("Error:", error)
                 write_log(self._username, f"Error: {error}")
+
+    def change_password(self):
+    
