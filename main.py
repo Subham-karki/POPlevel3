@@ -424,7 +424,7 @@ class Admin(User):
             for line in file.readlines()[-20:]:             # last 20 lines
                 print(line.rstrip())
 
-    class Technician(User):
+class Technician(User):
     def show_menu(self):
         print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
         print()
@@ -461,3 +461,15 @@ class Admin(User):
         print("  |                                                  |")
         print("  +==================================================+")
         print()
+
+    def menu(self):
+        return {
+            "1": ("Register new patient", self.new_patient),
+            "2": ("Register sample", self.add_sample),
+            "3": ("View samples", self.view_samples),
+            "4": ("Assign test", self.add_test),
+            "5": ("Enter/edit result", self.enter_result),
+            "6": ("View tests", self.view_tests),
+            "7": ("Results ready to call", self.ready_results),
+            "8": ("Change my password", self.change_password),
+        }  
