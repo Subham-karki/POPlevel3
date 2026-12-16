@@ -532,3 +532,13 @@ class Technician(User):
         write_log(self._username, f"Entered result for {test_id}: {result}")
         print(f"Result saved: {result}")
         print(f"Condition   : {condition}")
+
+    def ready_results(self):
+        users, samples, tests = (load("users.csv"), load("samples.csv"),
+                                 load("tests.csv"))
+        ready = tests[tests["status"].isin(VISIBLE_TO_PATIENT)]
+        table = (ready.merge(samples[["sample_id", "patient"]], on="sample_id")
+                      .merge(users[["username", "full_name", "phone"]],
+                             left_on="patient", right_on="username"))
+        print("Call these patients: their results are ready.")
+        show(table[["test_id", "name", "patient", "full_name", "phone"]])
