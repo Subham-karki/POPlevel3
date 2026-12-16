@@ -424,10 +424,40 @@ class Admin(User):
             for line in file.readlines()[-20:]:             # last 20 lines
                 print(line.rstrip())
 
-    def view_log(self):
-        if not os.path.isfile(LOG_FILE):
-            print("The log is empty.")
-            return
-        with open(LOG_FILE, encoding="utf-8") as file:
-            for line in file.readlines()[-20:]:             # last 20 lines
-                print(line.rstrip())
+    class Technician(User):
+    def show_menu(self):
+        print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
+        print()
+        print("  +==================================================+")
+        print("  |                                                  |")
+        print("  |          MEDICAL DIAGNOSTICS DIVISION            |")
+        print("  |                                                  |")
+        print("  |       +--------------------------------+         |")
+        print("  |       |    T E C H N I C I A N         |         |")
+        print("  |       |       WORKSTATION              |         |")
+        print("  |       +--------------------------------+         |")
+        print("  |                                                  |")
+        print("  |  .--------------------------------------------.  |")
+        print("  |  |          PATIENT & SPECIMEN                |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (1) Register new patient                 |  |")
+        print("  |  |   (2) Register sample                      |  |")
+        print("  |  |   (3) View samples                         |  |")
+        print("  |  |                                            |  |")
+        print("  |  +--------------------------------------------+  |")
+        print("  |  |          LABORATORY TESTING                |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (4) Assign test                          |  |")
+        print("  |  |   (5) Enter/edit result                    |  |")
+        print("  |  |   (6) View tests                           |  |")
+        print("  |  |   (7) Results ready to call                |  |")
+        print("  |  |                                            |  |")
+        print("  |  '--------------------------------------------'  |")
+        print("  |                                                  |")
+        print("  |  +--------------------------------------------+  |")
+        print("  |  |   (8) Change my password                   |  |")
+        print("  |  |   (0) Logout                               |  |")
+        print("  |  +--------------------------------------------+  |")
+        print("  |                                                  |")
+        print("  +==================================================+")
+        print()
