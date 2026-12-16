@@ -19,12 +19,12 @@ import pandas as pd
 LOG_FILE = "activity_log.txt"
 ROLES = ("Admin", "Technician", "Doctor", "Patient")
 STATUSES = ("PENDING", "COMPLETED", "APPROVED")
-VISIBLE_TO_PATIENT = ("APPROVED")
+VISIBLE_TO_PATIENT = ("APPROVED",)
 #This is to make sure that patients can only see the test's results that are approved.
 
 TESTS = {
     "Vitals" : "Blood Pressure",
-    "Blood" : "Blood sugar (fasting)",
+    "Blood" : "Blood sugar (Fasting)",
     "Urine" : "Urine Sugar",
 }
 #The type of test that can be performed on the sample.
@@ -93,7 +93,7 @@ DEFAULT_ADVICE = ["Please consult your doctor for further evaluation and guidanc
 #FILES dictionary contains the names of the files and their respective columns to be created in future if they do not exist.
 FILES = {
     "users.csv" : ["username", "password", "role", "full_name", "phone"],
-    "sample.csv" : ["sample_id", "patient", "type", "date"],
+    "samples.csv" : ["sample_id", "patient", "type", "date"],
     "tests.csv" : ["test_id", "sample_id", "name", "result", "value", "condition", "status"]
 }
 class LabError(Exception):
@@ -726,3 +726,55 @@ def track_sample():
         print("Your result is READY. Log in with your Patient ID to see it.")
     else:
         print("Your test is still under work. Please check again later.")
+
+def main():
+    setup_files()
+    while True:
+        print()
+        print("  +==================================================+")
+        print("  |                                                  |")
+        print("  |             MEDICAL LABORATORY SYSTEM            |")
+        print("  |                 PATIENT SERVICES                 |")
+        print("  |                                                  |")
+        print("  +==================================================+")
+        print("  |                                                  |")
+        print("  |             [ LAB ACCESS TERMINAL ]              |")
+        print("  |                                                  |")
+        print("  |   +------------------------------------------+   |")
+        print("  |   |                                          |   |")
+        print("  |   |   [1] Login                              |   |")
+        print("  |   |                                          |   |")
+        print("  |   |   [2] Patient sign up                    |   |")
+        print("  |   |                                          |   |")
+        print("  |   |   [3] Track my sample (no login)         |   |")
+        print("  |   |                                          |   |")
+        print("  |   |   [4] Exit                               |   |")
+        print("  |   |                                          |   |")
+        print("  |   +------------------------------------------+   |")
+        print("  |                                                  |")
+        print("  +==================================================+")
+        print()
+        choice = input("Choice: ").strip()
+        try:
+            if choice == "1":
+                user = login()
+                if user:
+                    user.dashboard()
+            elif choice == "2":
+                register_patient()
+            elif choice == "3":
+                track_sample()
+            elif choice == "4":
+                print("Bye!")
+                break
+            else:
+                print("Invalid choice.")
+        except LabError as error:
+            print("Error:", error)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nGoodbye.")
