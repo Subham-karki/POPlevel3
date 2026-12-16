@@ -716,7 +716,7 @@ def track_sample():
     sample_id = ask("Sample ID (from your receipt): ").upper()
     patient_id = ask("Patient ID: ").upper()
     found = samples[(samples["sample_id"] == sample_id)
-                    & (samples["patient"] == patient_id)]
+                    & (samples["patient"] == patient_id)] #checks whether sampleid and test id exist
     if found.empty:
         print("No sample found. Check both IDs on your receipt.")
         return
