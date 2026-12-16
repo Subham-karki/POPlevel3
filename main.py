@@ -516,3 +516,19 @@ class Technician(User):
         save(tests, "tests.csv")
         write_log(self._username, f"Assigned {name} ({test_id}) to {sample_id}")
         print(f"{name} assigned with ID {test_id}")
+
+    def enter_result(self):
+        tests = load("tests.csv")
+        test_id = ask("Test ID: ").upper()
+        mask = tests["test_id"] == test_id
+        if not mask.any():
+            raise LabError("Test not found.")
+        if tests.loc[mask, "status"].iloc[0] == "Approved": #if test id is found the status becomes Approved.
+            raise LabError("An approved result cannot be changed.")
+        result, value, condition = check_result(tests.loc[mask, "name"].iloc[0])
+        tests.loc[mask, ["result", "value", "condition", "status"]] = [
+            result, f"{value:g}", condition, "Completed"]
+        save(tests, "tests.csv")
+        write_log(self._username, f"Entered result for {test_id}: {result}")
+        print(f"Result saved: {result}")
+        print(f"Condition   : {condition}")
