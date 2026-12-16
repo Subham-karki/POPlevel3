@@ -612,7 +612,7 @@ class Doctor(User):
         print(f"Patient: {row['full_name']}  (phone {row['phone']})")
         ids = samples.loc[samples["patient"] == row["username"], "sample_id"]
         show(tests[tests["sample_id"].isin(ids)])
-        
+
 """PATIENT SECTION"""
 class Patient(User):
     def show_menu(self):
@@ -649,3 +649,11 @@ class Patient(User):
             "2": ("My samples", self.my_samples),
             "3": ("Change my password", self.change_password),
         }
+
+    def _my_sample_ids(self):
+        samples = load("samples.csv") #it loads the samples.csv file
+        return samples.loc[samples["patient"] == self._username, "sample_id"] #it locates the sample id and display it.
+
+    def my_samples(self):
+        samples = load("samples.csv")
+        show(samples[samples["patient"] == self._username])#it displays sample's information
