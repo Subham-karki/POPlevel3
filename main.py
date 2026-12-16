@@ -18,13 +18,13 @@ import pandas as pd
 """ Constants """
 LOG_FILE = "activity_log.txt"
 ROLES = ("Admin", "Technician", "Doctor", "Patient")
-STATUSES = ("PENDING", "COMPLETED", "APPROVED")
-VISIBLE_TO_PATIENT = ("APPROVED",)
+STATUSES = ("Pending", "Completed", "Approved")
+VISIBLE_TO_PATIENT = ("Approved",)
 #This is to make sure that patients can only see the test's results that are approved.
 
 TESTS = {
     "Vitals" : "Blood Pressure",
-    "Blood" : "Blood sugar (Fasting)",
+    "Blood" : "Blood Sugar (Fasting)",
     "Urine" : "Urine Sugar",
 }
 #The type of test that can be performed on the sample.
@@ -44,7 +44,7 @@ ADVICE = {
         "Keep a healthy weight and reduce stress.",
         "Recheck your blood pressure in a few weeks.",
     ],
-    "High Blood Pressure" : [
+    "High Blood Pressure (Hypertension)" : [
         "Your blood pressure is elevated. Consider lifestyle modifications and consult a healthcare professional.",
         "Reduce sodium intake, engage in regular physical activity, and manage stress.",
         "Avoid smoking and limit alcohol.",
@@ -116,7 +116,7 @@ def load(name):
     except (OSError, pd.errors.ParserError) as error:   #Oserror is raised when we cannot access the file/ ParserError is raised when the file is not in the correct format.
         raise LabError(f"Cannot read {name}: {error}")
     
-def save(name, df):
+def save(df, name):
     try:
         df.to_csv(name, index=False) #saves the dataframe to the csv file without the index column.
     except OSError as error:
@@ -166,6 +166,8 @@ def phone_taken(phone):
 def create_patient(full_name, phone, password=None):
     """Make a patient account with an automatic ID (P1, P2, ...)."""
     users = load("users.csv")
+    if phone in set(users["phone"]):
+        raise LabError("An account with this phone number already exists.")
     ids = users[users["username"].str.fullmatch(r"[Pp]\d+")] 
     patient_id = next_id(ids, "username", "P") #this creates a new patient id by calling next_id function.
     if password is None:

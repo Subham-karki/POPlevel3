@@ -1,0 +1,21 @@
+2026-12-16 16:21:31 | tech | Login Success
+2026-12-16 16:21:31 | tech | Logged in as Technician
+2026-12-16 16:21:53 | tech | Registered patient P2
+2026-12-16 16:22:13 | tech | Registered sample S1 for P2
+2026-12-16 16:22:29 | tech | Assigned Urine Sugar (T1) to S1
+2026-12-16 16:22:43 | tech | Entered result for T1: 199 mg/dL
+2026-12-16 16:22:58 | tech | Logged out
+2026-12-16 16:23:04 | P2 | Tracked sample S1
+2026-12-16 16:23:15 | doctor | Login Success
+2026-12-16 16:23:15 | doctor | Logged in as Doctor
+2026-12-16 16:23:32 | doctor | Approved T1
+2026-12-16 16:23:40 | doctor | Logged out
+2026-12-16 16:23:47 | P2 | Tracked sample S1
+2026-12-16 16:24:06 | p2 | Login Success
+2026-12-16 16:24:06 | P2 | Logged in as Patient
+2026-12-16 16:24:11 | P2 | Viewed own results
+2026-12-16 16:24:34 | P2 | Error: Invalid choice.
+2026-12-16 16:24:36 | P2 | Logged out
+2026-12-16 16:24:43 | admin | Login Success
+2026-12-16 16:24:43 | admin | Logged in as Admin
+2026-12-16 16:25:46 | admin | Viewed insights

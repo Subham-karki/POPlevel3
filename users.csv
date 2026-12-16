@@ -1,0 +1,6 @@
+username,password,role,full_name,phone
+admin,1234,Admin,,
+tech,1234,Technician,,
+doctor,1234,Doctor,,
+P1,1234,Patient,Sample Patient,9800000000
+P2,3207,Patient,Subham karki,9847742269
