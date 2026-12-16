@@ -586,6 +586,24 @@ class Doctor(User):
             "4": ("Search patient report", self.patient_report),
             "5": ("Change my password", self.change_password),
         }
+
+    def approve(self):
+        tests = load("tests.csv")
+        test_id = ask("Test ID: ").upper()
+        mask = tests["test_id"] == test_id  #search the test id and stores it
+        if not mask.any():
+            raise LabError("Test not found.\n")
+        status = tests.loc[mask, "status"].iloc[0]
+        if status == "Approved":
+            raise LabError("Already approved.\n")
+        if tests.loc[mask, "status"].iloc[0] != "Completed":
+            raise LabError("Only completed tests can be approved.\n")
+        tests.loc[mask, "status"] = "Approved"
+        save(tests, "tests.csv")
+        write_log(self._username, f"Approved {test_id}") #log writing.
+        print("Result approved. \n")
+
+
 """PATIENT SECTION"""
 class Patient(User):
     def show_menu(self):
