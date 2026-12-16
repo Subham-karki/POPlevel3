@@ -657,3 +657,23 @@ class Patient(User):
     def my_samples(self):
         samples = load("samples.csv")
         show(samples[samples["patient"] == self._username])#it displays sample's information
+
+    def my_results(self):
+        tests = load("tests.csv")
+        mine = tests[tests["sample_id"].isin(self._my_sample_ids())] #.isin() checks whether each sample ID in the tests DataFrame exists in the patient's sample ID collection.
+        if mine.empty:
+            print("You have no tests yet.")
+            return
+        for _, test in mine.iterrows():
+            print(f"\nTest {test['test_id']}: {test['name']} "
+                  f"(sample {test['sample_id']})")
+            if test["status"] in VISIBLE_TO_PATIENT:
+                print(f"  Result   : {test['result']}")
+                print(f"  Condition: {test['condition']} \n")
+                print("  What you can do:")
+                for tip in ADVICE.get(test["condition"], DEFAULT_ADVICE):
+                    print(f"    - {tip}\n")
+                print("  This is general advice. Talk to your doctor.")
+            else:
+                print("  Your test is still under work. Please check again later.\n")
+        write_log(self._username, "Viewed own results")
