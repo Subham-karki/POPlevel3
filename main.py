@@ -473,3 +473,30 @@ class Technician(User):
             "7": ("Results ready to call", self.ready_results),
             "8": ("Change my password", self.change_password),
         }  
+
+    def new_patient(self):
+        patient_id, password = create_patient(ask("Full name: "), ask_phone()) #it ask the patient's full name and no.
+        write_log(self._username, f"Registered patient {patient_id}")
+        print("\n--- Give this to the patient ---")
+        print(f"Patient ID        : {patient_id}")
+        print(f"Temporary password: {password}")
+        print("Ask them to change the password after the first login.")
+
+    def add_sample(self):
+        users, samples = load("users.csv"), load("samples.csv")
+        row = find_user(users, ask("Patient ID (for example P1): "))
+        if row is None or row["role"] != "Patient":   #if row with patientid isnot found it creates a laberror.
+            raise LabError("No patient with that ID. Register the patient first.")
+        print(f"Patient: {row['full_name']}  (phone {row['phone']})")
+        if input("Is this the right patient? (yes/no): ").strip().lower() != "yes": #It is to verify whether the patient id belongs to the required patient
+            print("Cancelled.")
+            return
+        sample_id = next_id(samples, "sample_id", "S")
+        samples.loc[len(samples)] = [sample_id, row["username"],
+                                     choose("Sample type: ", SAMPLE_TYPES),
+                                     datetime.now().strftime("%Y-%m-%d")] #it creates a new row of sample in samples.csv
+        save(samples, "samples.csv")
+        write_log(self._username,
+                  f"Registered sample {sample_id} for {row['username']}")
+        print(f"Registered. Sample ID: {sample_id}  Patient ID: {row['username']}")
+        print("Give both IDs to the patient on a receipt.")
