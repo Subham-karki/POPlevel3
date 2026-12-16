@@ -157,6 +157,11 @@ def find_user(users, text):
     else:
         return match.iloc[0] #if there is a match, it returns the first row of the match dataframe i.e matching user details stored in match variable.
 
+def phone_taken(phone):
+    """True if any account already uses this phone number."""
+    return phone in set(load("users.csv")["phone"])
+
+
 def create_patient(full_name, phone, password=None):
     """Make a patient account with an automatic ID (P1, P2, ...)."""
     users = load("users.csv")
@@ -695,3 +700,29 @@ def login():
         print(f"Invalid login. {left} attempts remaining.")
     return None
 
+def register_patient():
+    """A patient creates their own account."""
+    name, phone = ask("Full name: "), ask_phone() #ask the info and stores it in the variable
+    if phone_taken(phone):
+        raise LabError("An account with this phone number already exists. "
+                       "Log in with your Patient ID instead.")
+    patient_id, _ = create_patient(name, phone, ask("Choose a password: "))
+    write_log(patient_id, "Patient account created")
+    print(f"Account created. Your Patient ID is {patient_id}. Use it to log in.")
+
+def track_sample():
+    """No login needed. Shows only whether the result is ready."""
+    samples, tests = load("samples.csv"), load("tests.csv")
+    sample_id = ask("Sample ID (from your receipt): ").upper()
+    patient_id = ask("Patient ID: ").upper()
+    found = samples[(samples["sample_id"] == sample_id)
+                    & (samples["patient"] == patient_id)]
+    if found.empty:
+        print("No sample found. Check both IDs on your receipt.")
+        return
+    mine = tests[tests["sample_id"] == sample_id]
+    write_log(patient_id, f"Tracked sample {sample_id}")
+    if not mine.empty and mine["status"].isin(VISIBLE_TO_PATIENT).all(): #checks whether status of the test of patient is APPROVED 
+        print("Your result is READY. Log in with your Patient ID to see it.")
+    else:
+        print("Your test is still under work. Please check again later.")
