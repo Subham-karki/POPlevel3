@@ -500,3 +500,19 @@ class Technician(User):
                   f"Registered sample {sample_id} for {row['username']}")
         print(f"Registered. Sample ID: {sample_id}  Patient ID: {row['username']}")
         print("Give both IDs to the patient on a receipt.")
+
+    def add_test(self):
+        samples, tests = load("samples.csv"), load("tests.csv")
+        sample_id = ask("Sample ID: ").upper()
+        row = samples[samples["sample_id"] == sample_id]
+        if row.empty:
+            raise LabError("Sample not found.")
+        name = TESTS[row["type"].iloc[0]]
+        if not tests[(tests["sample_id"] == sample_id)
+                     & (tests["name"] == name)].empty:
+            raise LabError("This test is already assigned to the sample.")
+        test_id = next_id(tests, "test_id", "T")
+        tests.loc[len(tests)] = [test_id, sample_id, name, "", "", "", "Pending"]
+        save(tests, "tests.csv")
+        write_log(self._username, f"Assigned {name} ({test_id}) to {sample_id}")
+        print(f"{name} assigned with ID {test_id}")
