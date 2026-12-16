@@ -603,7 +603,16 @@ class Doctor(User):
         write_log(self._username, f"Approved {test_id}") #log writing.
         print("Result approved. \n")
 
-
+    def patient_report(self):
+        users, samples, tests = (load("users.csv"), load("samples.csv"),
+                                 load("tests.csv"))
+        row = find_user(users, ask("Patient ID: "))
+        if row is None or row["role"] != "Patient":
+            raise LabError("Patient not found.")
+        print(f"Patient: {row['full_name']}  (phone {row['phone']})")
+        ids = samples.loc[samples["patient"] == row["username"], "sample_id"]
+        show(tests[tests["sample_id"].isin(ids)])
+        
 """PATIENT SECTION"""
 class Patient(User):
     def show_menu(self):
