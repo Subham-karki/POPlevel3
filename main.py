@@ -677,3 +677,21 @@ class Patient(User):
             else:
                 print("  Your test is still under work. Please check again later.\n")
         write_log(self._username, "Viewed own results")
+
+"""----MAIN PROGRAM----"""
+CLASSES = {"Admin": Admin, "Technician": Technician,
+           "Doctor": Doctor, "Patient": Patient} #creates a dictionary and assign roles to their respective classes.
+
+def login():
+    users = load("users.csv")
+    for left in (2, 1, 0): #this creates 3 attempts for password
+        username = ask("Username or Patient ID: ")
+        password = ask("Password: ")
+        row = find_user(users, username)
+        if row is not None and row["password"] == password:
+            write_log(username, "Login Success")
+            return CLASSES[row["role"]](row["username"], row["full_name"])
+        write_log(username, "Failed login")
+        print(f"Invalid login. {left} attempts remaining.")
+    return None
+
