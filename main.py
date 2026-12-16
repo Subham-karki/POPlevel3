@@ -288,7 +288,7 @@ class User(ABC):
 
     def view_tests(self):
         show(load("tests.csv")) #it loads the tests.csv file and displays its contents using the show function.
-
+"""ADMIN SECTION"""
 class Admin(User):
     def show_menu(self):
         print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
@@ -423,7 +423,7 @@ class Admin(User):
         with open(LOG_FILE, encoding="utf-8") as file:
             for line in file.readlines()[-20:]:             # last 20 lines
                 print(line.rstrip())
-
+"""TECHNICIAN SECTION"""
 class Technician(User):
     def show_menu(self):
         print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
@@ -536,9 +536,89 @@ class Technician(User):
     def ready_results(self):
         users, samples, tests = (load("users.csv"), load("samples.csv"),
                                  load("tests.csv"))
-        ready = tests[tests["status"].isin(VISIBLE_TO_PATIENT)]
+        ready = tests[tests["status"].isin(VISIBLE_TO_PATIENT)] #ready stores the dataframe of patient whose status is APPROVED.
         table = (ready.merge(samples[["sample_id", "patient"]], on="sample_id")
                       .merge(users[["username", "full_name", "phone"]],
-                             left_on="patient", right_on="username"))
+                             left_on="patient", right_on="username")) #this merges ready dataframe tables with requied informations from csv files.
         print("Call these patients: their results are ready.")
         show(table[["test_id", "name", "patient", "full_name", "phone"]])
+
+"""DOCTOR SECTION"""
+class Doctor(User):
+    def show_menu(self):
+        print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
+        print()
+        print("  +==================================================+")
+        print("  |                                                  |")
+        print("  |              [ CLINICAL DIVISION ]               |")
+        print("  |                                                  |")
+        print("  |        +------------------------------+          |")
+        print("  |        |       D O C T O R            |          |")
+        print("  |        |       CONTROL PANEL          |          |")
+        print("  |        +------------------------------+          |")
+        print("  |                                                  |")
+        print("  |  .--------------------------------------------.  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (1) View samples                         |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (2) View tests                           |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (3) Approve result                       |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (4) Search patient report                |  |")
+        print("  |  |                                            |  |")
+        print("  |  |   (5) Change my password                   |  |")
+        print("  |  |                                            |  |")
+        print("  |  '--------------------------------------------'  |")
+        print("  |                                                  |")
+        print("  |  +--------------------------------------------+  |")
+        print("  |  |              (0) Logout                    |  |")
+        print("  |  +--------------------------------------------+  |")
+        print("  |                                                  |")
+        print("  +==================================================+")
+        print()
+
+    def menu(self):
+        return {
+            "1": ("View samples", self.view_samples),
+            "2": ("View tests", self.view_tests),
+            "3": ("Approve result", self.approve),
+            "4": ("Search patient report", self.patient_report),
+            "5": ("Change my password", self.change_password),
+        }
+"""PATIENT SECTION"""
+class Patient(User):
+    def show_menu(self):
+        print(f"\n   Welcome, {self._full_name or self._username}! (ID: {self._username})")
+        print()
+        print("  .================================================.")
+        print("  |                                                |")
+        print("  |             MEDICAL RECORDS UNIT               |")
+        print("  |                                                |")
+        print("  |       +--------------------------------+       |")
+        print("  |       |       PATIENT DASHBOARD        |       |")
+        print("  |       +--------------------------------+       |")
+        print("  |                                                |")
+        print("  |   .----------------------------------------.   |")
+        print("  |   |                                        |   |")
+        print("  |   |    (1) My test results                 |   |")
+        print("  |   |                                        |   |")
+        print("  |   |    (2) My samples                      |   |")
+        print("  |   |                                        |   |")
+        print("  |   |    (3) Change my password              |   |")
+        print("  |   |                                        |   |")
+        print("  |   '----------------------------------------'   |")
+        print("  |                                                |")
+        print("  |   +----------------------------------------+   |")
+        print("  |   |    (0) Logout                          |   |")
+        print("  |   +----------------------------------------+   |")
+        print("  |                                                |")
+        print("  '================================================'")
+        print()
+
+    def menu(self):
+        return {
+            "1": ("My test results", self.my_results),
+            "2": ("My samples", self.my_samples),
+            "3": ("Change my password", self.change_password),
+        }
