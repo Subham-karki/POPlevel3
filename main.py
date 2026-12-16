@@ -124,18 +124,19 @@ def save(name, df):
     
 def setup_files():
     for name, columns in FILES.items():
-        if not os.path.exists(name): #checks if the file exists or not.
-            save(pd.DataFrame(columns=columns), name) #creates a new dataframe with the specified columns and saves it to the file.
-        elif list(load(name).columns) != columns: #checks if the columns in the file match the expected columns.
+        if not os.path.exists(name):  # checks if the file exists or not.
+            save(pd.DataFrame(columns=columns), name)  # creates a new dataframe with the specified columns and saves it to the file.
+        elif list(load(name).columns) != columns:  # checks if the columns in the file match the expected columns.
             raise SystemExit(f"{name} has old format. Please delete it and restart the program.")
-        if load("users.csv").empty: #checks if the users.csv file is empty or not.
-             first = pd.DataFrame(
+
+    if load("users.csv").empty:  # runs once, after the loop, only if there are no users.
+        first = pd.DataFrame(
             [["admin", "1234", "Admin", "", ""],
              ["tech", "1234", "Technician", "", ""],
              ["doctor", "1234", "Doctor", "", ""],
              ["P1", "1234", "Patient", "Sample Patient", "9800000000"]],
             columns=FILES["users.csv"])
-        save(first, "users.csv")
+        save(first, "users.csv")  # inside the if, so `first` always exists here.
 
 def next_id(df, column, prefix): #prefix is the 1st letter of column name.
     """Return the next ID for a new row in a dataframe."""
