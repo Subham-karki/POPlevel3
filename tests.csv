@@ -1,2 +1,4 @@
 test_id,sample_id,name,result,value,condition,status
-T1,S1,Urine Sugar,199 mg/dL,199,"Sugar in Urine (Glucosuria), check for Diabetes",Approved
+T1,S1,Blood Sugar (Fasting),140 mg/dL,140,Possible Diabetes,Approved
+T2,S2,Blood Pressure,120/80 mmHg,120,Slightly High Blood Pressure,Completed
+T3,S3,Blood Pressure,40/140 mmHg,40,High Blood Pressure (Hypertension),Completed

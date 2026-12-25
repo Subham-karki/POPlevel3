@@ -218,8 +218,13 @@ def ask_phone(): #this function prompts the user to enter a phone number.
 def check_result(test_name):
     """Technician types the readings. Returns (result text, main value, condition)."""
     if test_name == "Blood Pressure":
-        upper = number("Systolic (upper): ")
-        lower = number("Diastolic (lower): ")
+        while True:
+            upper = number("Systolic (upper): ")
+            lower = number("Diastolic (lower): ")
+            if lower < upper:
+                break  # readings make sense, leave the loop
+            print("Diastolic must be lower than systolic. Enter both again.")
+
         if upper >= 140 or lower >= 90:
             condition = "High Blood Pressure (Hypertension)"
         elif upper < 90 or lower < 60:

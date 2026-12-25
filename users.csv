@@ -1,6 +1,7 @@
 username,password,role,full_name,phone
 admin,1234,Admin,,
-tech,1234,Technician,,
+tech,1234,Technician, ,
 doctor,1234,Doctor,,
-P1,1234,Patient,Sample Patient,9800000000
-P2,3207,Patient,Subham karki,9847742269
+P1,7915,Patient,Subham karki,99879868695
+P2,5181,Patient,hero honda,123456789
+P3,3278,Patient,Ram bahadur khadka,98037826499

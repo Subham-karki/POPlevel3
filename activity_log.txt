@@ -19,3 +19,90 @@
 2026-12-16 16:24:43 | admin | Login Success
 2026-12-16 16:24:43 | admin | Logged in as Admin
 2026-12-16 16:25:46 | admin | Viewed insights
+2026-12-20 08:10:37 | tech | Login Success
+2026-12-20 08:10:37 | tech | Logged in as Technician
+2026-12-20 08:11:03 | tech | Registered patient P3
+2026-12-20 08:11:36 | tech | Registered sample S2 for P3
+2026-12-20 08:11:47 | tech | Assigned Blood Sugar (Fasting) (T2) to S2
+2026-12-20 08:12:00 | tech | Entered result for T2: 100 mg/dL
+2026-12-20 08:12:09 | tech | Logged out
+2026-12-20 08:12:32 | P3 | Tracked sample S2
+2026-12-20 08:13:26 | doctor | Login Success
+2026-12-20 08:13:26 | doctor | Logged in as Doctor
+2026-12-20 08:13:54 | doctor | Approved T2
+2026-12-20 08:14:14 | doctor | Error: Invalid choice.
+2026-12-20 08:14:20 | doctor | Logged out
+2026-12-20 08:14:27 | P3 | Tracked sample S2
+2026-12-20 08:14:47 | p3 | Login Success
+2026-12-20 08:14:47 | P3 | Logged in as Patient
+2026-12-20 08:14:50 | P3 | Viewed own results
+2026-12-20 08:15:14 | P3 | Logged out
+2026-12-20 08:15:19 | admin | Login Success
+2026-12-20 08:15:19 | admin | Logged in as Admin
+2026-12-20 08:18:05 | P3 | Failed login
+2026-12-21 14:07:05 | admin | Login Success
+2026-12-21 14:07:05 | admin | Logged in as Admin
+2026-12-21 14:49:25 | admin | Logged out
+2026-12-21 14:49:33 | technician | Failed login
+2026-12-21 14:49:42 | tech | Login Success
+2026-12-21 14:49:42 | tech | Logged in as Technician
+2026-12-21 15:12:16 | tech | Logged out
+2026-12-21 15:12:24 | doctor | Login Success
+2026-12-21 15:12:24 | doctor | Logged in as Doctor
+2026-12-21 15:19:02 | doctor | Logged out
+2026-12-21 15:19:30 | P2 | Login Success
+2026-12-21 15:19:30 | P2 | Logged in as Patient
+2026-12-24 22:23:55 | doctor | Login Success
+2026-12-24 22:23:55 | doctor | Logged in as Doctor
+2026-12-24 22:24:12 | doctor | Error: Already approved.
+
+2026-12-24 22:24:20 | doctor | Approved T2
+2026-12-24 22:24:26 | doctor | Logged out
+2026-12-24 22:24:31 | admin | Login Success
+2026-12-24 22:24:31 | admin | Logged in as Admin
+2026-12-24 22:25:08 | admin | Viewed insights
+2026-12-24 22:31:52 | admin | Logged out
+2026-12-24 22:31:59 | tech | Login Success
+2026-12-24 22:31:59 | tech | Logged in as Technician
+2026-12-24 22:32:12 | tech | Registered patient P4
+2026-12-24 22:32:58 | tech | Registered sample S3 for P4
+2026-12-24 22:33:09 | tech | Assigned Blood Pressure (T3) to S3
+2026-12-24 22:33:55 | tech | Entered result for T3: 80/120 mmHg
+2026-12-24 22:57:32 | tech | Logged out
+2026-12-24 22:59:03 | P5 | Patient account created
+2026-12-24 22:59:11 | P5 | Failed login
+2026-12-24 23:18:37 | tech | Login Success
+2026-12-24 23:18:37 | tech | Logged in as Technician
+2026-12-24 23:18:51 | tech | Registered patient P1
+2026-12-24 23:19:43 | tech | Registered sample S1 for P1
+2026-12-24 23:20:57 | tech | Assigned Blood Sugar (Fasting) (T1) to S1
+2026-12-24 23:22:02 | tech | Entered result for T1: 140 mg/dL
+2026-12-24 23:23:30 | tech | Logged out
+2026-12-24 23:23:39 | doctor | Login Success
+2026-12-24 23:23:39 | doctor | Logged in as Doctor
+2026-12-24 23:25:00 | doctor | Approved T1
+2026-12-24 23:25:26 | doctor | Logged out
+2026-12-24 23:26:31 | P1 | Tracked sample S1
+2026-12-24 23:27:50 | P1 | Login Success
+2026-12-24 23:27:50 | P1 | Logged in as Patient
+2026-12-24 23:28:54 | P1 | Viewed own results
+2026-12-24 23:31:29 | P1 | Logged out
+2026-12-24 23:31:34 | tech | Login Success
+2026-12-24 23:31:34 | tech | Logged in as Technician
+2026-12-24 23:31:45 | tech | Registered patient P2
+2026-12-24 23:31:55 | tech | Registered sample S2 for P2
+2026-12-24 23:32:02 | tech | Assigned Blood Pressure (T2) to S2
+2026-12-24 23:32:31 | tech | Entered result for T2: 120/80 mmHg
+2026-12-24 23:32:35 | tech | Logged out
+2026-12-24 23:32:42 | P2 | Tracked sample S2
+2026-12-24 23:34:46 | hero | Failed login
+2026-12-24 23:34:53 | hero | Failed login
+2026-12-24 23:34:59 | hero | Failed login
+2026-12-26 00:16:18 | tech | Login Success
+2026-12-26 00:16:18 | tech | Logged in as Technician
+2026-12-26 00:16:53 | tech | Registered patient P3
+2026-12-26 00:17:21 | tech | Registered sample S3 for P3
+2026-12-26 00:17:31 | tech | Assigned Blood Pressure (T3) to S3
+2026-12-26 00:17:54 | tech | Entered result for T3: 40/140 mmHg
+2026-12-26 00:35:40 | tech | Login Success
+2026-12-26 00:35:40 | tech | Logged in as Technician
