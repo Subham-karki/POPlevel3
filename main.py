@@ -10,6 +10,7 @@ import os
 import secrets
 from abc import ABC, abstractmethod
 from datetime import datetime
+import hashlib
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -137,6 +138,12 @@ def setup_files():
              ["P1", "1234", "Patient", "Sample Patient", "9800000000"]],
             columns=FILES["users.csv"])
         save(first, "users.csv")  # inside the if, so `first` always exists here.
+    #password hashing of all the password in plain text
+    users = load("users.csv")
+    plain = ~users["password"].str.fullmatch(r"[0-9a-f]{32}\$[0-9a-f]{64}")
+    if plain.any():
+        users.loc[plain, "password"] = users.loc[plain, "password"].apply(hash_password)
+        save(users, "users.csv")
 
 def next_id(df, column, prefix): #prefix is the 1st letter of column name.
     """Return the next ID for a new row in a dataframe."""
@@ -158,6 +165,18 @@ def find_user(users, text):
     else:
         return match.iloc[0] #if there is a match, it returns the first row of the match dataframe i.e matching user details stored in match variable.
 
+def hash_password(password, salt=None):
+    """Return 'salt$hash' for a password."""
+    if salt is None:
+        salt = secrets.token_hex(16)  # new random salt
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 600_000)
+    return f"{salt}${digest.hex()}"
+
+def check_password(password, stored):
+    """True if the typed password matches the stored hash."""
+    salt = stored.split("$")[0]
+    return secrets.compare_digest(hash_password(password, salt), stored)
+
 def phone_taken(phone):
     """True if any account already uses this phone number."""
     return phone in set(load("users.csv")["phone"])
@@ -172,7 +191,7 @@ def create_patient(full_name, phone, password=None):
     patient_id = next_id(ids, "username", "P") #this creates a new patient id by calling next_id function.
     if password is None:
         password = str(secrets.randbelow(9000) + 1000)   # This creates a random 4-digit password for the patient if no password is provided.
-    users.loc[len(users)] = [patient_id, password, "Patient", full_name, phone]
+    users.loc[len(users)] = [patient_id, hash_password(password), "Patient", full_name, phone]
     save(users, "users.csv")
     return patient_id, password
 
@@ -290,7 +309,7 @@ class User(ABC):
 
     def change_password(self):
         users = load("users.csv")
-        new = ask("New password: ")
+        new = hash_password(ask("New password: "))
         users.loc[users["username"] == self._username, "password"] = new #it updates the password by locating the row in the users.csv file that matches the current user's username and assigning the new password to the "password" column of that row.
         save(users, "users.csv")
         write_log(self._username, "Changed own password")
@@ -361,7 +380,7 @@ class Admin(User):
         username = ask("Username: ").lower() #this makes username input lowercase
         if find_user(users, username) is not None:
             raise LabError("Username already exists.")
-        users.loc[len(users)] = [username, ask("Password: "), role, "", ""]
+        users.loc[len(users)] = [username, hash_password(ask("Password: ")), role, "", ""]
         save(users, "users.csv")
         write_log(self._username, f"Added user {username}")
         print("User added.")
@@ -374,7 +393,7 @@ class Admin(User):
         row = find_user(users, ask("Username or Patient ID: "))
         if row is None:
             raise LabError("User not found.")
-        users.loc[users["username"] == row["username"], "password"] = ask("New password: ")
+        users.loc[users["username"] == row["username"], "password"] = hash_password(ask("New password: "))
         save(users, "users.csv")
         write_log(self._username, f"Reset password of {row['username']}")
         print("Password reset.")
@@ -706,7 +725,7 @@ def login():
         username = ask("Username or Patient ID: ")
         password = ask("Password: ")
         row = find_user(users, username)
-        if row is not None and row["password"] == password:
+        if row is not None and check_password(password, row["password"]):
             write_log(username, "Login Success")
             return CLASSES[row["role"]](row["username"], row["full_name"])
         write_log(username, "Failed login")
