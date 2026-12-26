@@ -112,7 +112,7 @@ def write_log(user, action):
 """-------------File Handling Functions-------------"""
 def load(name):
     try:
-        return pd.read_csv(name, dtype=str).fillna("") #reads the  csv file and its content as string and fills the empty cells with empty string.
+         return pd.read_csv(name, dtype=str, keep_default_na=False) #reads the  csv file and its content as string and fills the empty cells with empty string and "None" text stays the same.
     except (OSError, pd.errors.ParserError) as error:   #Oserror is raised when we cannot access the file/ ParserError is raised when the file is not in the correct format.
         raise LabError(f"Cannot read {name}: {error}")
     
