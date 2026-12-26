@@ -106,3 +106,23 @@
 2026-12-26 00:17:54 | tech | Entered result for T3: 40/140 mmHg
 2026-12-26 00:35:40 | tech | Login Success
 2026-12-26 00:35:40 | tech | Logged in as Technician
+2026-12-26 14:52:00 | admin | Login Success
+2026-12-26 14:52:00 | admin | Logged in as Admin
+2026-12-26 14:53:06 | admin | Deleted user P2
+2026-12-26 14:53:50 | admin | Deleted user P3
+2026-12-26 14:54:35 | admin | Error: User not found.
+2026-12-26 14:55:11 | admin | Login Success
+2026-12-26 14:55:11 | admin | Logged in as Admin
+2026-12-26 14:55:14 | admin | Error: User not found.
+2026-12-26 14:55:45 | admin | Added patient P2
+2026-12-26 14:58:26 | admin | Login Success
+2026-12-26 14:58:26 | admin | Logged in as Admin
+2026-12-26 15:00:40 | admin | Deleted user P2
+2026-12-26 15:06:04 | admin | Error: Sample not found.
+2026-12-26 15:06:11 | admin | Deleted user P1
+2026-12-26 15:13:04 | admin | Deleted user P1
+2026-12-26 15:14:02 | admin | Login Success
+2026-12-26 15:14:02 | admin | Logged in as Admin
+2026-12-26 15:14:29 | admin | Deleted user P1
+2026-12-26 17:15:16 | P1 | Patient account created
+2026-12-26 17:23:41 | p1 | Failed login

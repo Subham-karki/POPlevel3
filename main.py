@@ -386,6 +386,11 @@ class Admin(User):
             raise LabError("User not found.")
         if row["username"] == self._username:
             raise LabError("You cannot delete yourself.")
+        if row["role"] == "Patient":
+            samples, tests = load("samples.csv"), load("tests.csv")
+            ids = samples.loc[samples["patient"] == row["username"], "sample_id"]
+            save(tests[~tests["sample_id"].isin(ids)], "tests.csv")
+            save(samples[samples["patient"] != row["username"]], "samples.csv")
         save(users[users["username"] != row["username"]], "users.csv") #saves the users.csv after deleting the user.
         write_log(self._username, f"Deleted user {row['username']}")
         print("User deleted.")
